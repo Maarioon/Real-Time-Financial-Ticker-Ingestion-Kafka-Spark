@@ -1,6 +1,6 @@
 # Real-Time Financial Ticker Ingestion via Kafka & Spark
 
-> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md).** It walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
+> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md)** and the **[hands-on walkthrough](docs/WALKTHROUGH.md).** The guide walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
 
 WebSocket ticker feed into Kafka, one-minute tumbling averages with a ten-minute watermark in Spark Structured Streaming, and TimescaleDB as the sink.
 
