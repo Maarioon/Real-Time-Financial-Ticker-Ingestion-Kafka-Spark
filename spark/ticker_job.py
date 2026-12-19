@@ -1,3 +1,5 @@
+import os
+
 from pyspark.sql import SparkSession
 from pyspark.sql.functions import avg, col, expr, window
 
@@ -20,7 +22,7 @@ agg = (ticks.withWatermark("timestamp", "10 minutes")
 def write_batch(df, batch_id):
     (df.select(col("window.start").alias("window_start"), "symbol", "moving_avg_price").write
        .format("jdbc").option("url", "jdbc:postgresql://localhost:5432/ticks").option("dbtable", "ticker_avg")
-       .option("user", "postgres").option("password", "${POSTGRES_PASSWORD}").mode("append").save())
+       .option("user", "postgres").option("password", os.environ["POSTGRES_PASSWORD"]).mode("append").save())
 
 
 (agg.writeStream.outputMode("update").foreachBatch(write_batch)
